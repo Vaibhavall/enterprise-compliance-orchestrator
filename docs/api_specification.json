@@ -1,0 +1,72 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Enterprise Agentic Audit & Compliance Orchestrator",
+    "version": "1.0.0",
+    "description": "Enterprise-grade contract definition for multi-agent compliance validation loops."
+  },
+  "paths": {
+    "/api/v1/audit": {
+      "post": {
+        "summary": "Submit payload for multi-layer agentic auditing",
+        "operationId": "process_compliance_audit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful compliance evaluation trace response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AuditRequest": {
+        "type": "object",
+        "required": ["session_id", "audit_target_id", "raw_payload"],
+        "properties": {
+          "session_id": { "type": "string" },
+          "audit_target_id": { "type": "string" },
+          "raw_payload": { "type": "string" }
+        }
+      },
+      "AuditResponse": {
+        "type": "object",
+        "required": ["session_id", "status", "humanized_summary"],
+        "properties": {
+          "session_id": { "type": "string" },
+          "status": { "type": "string", "enum": ["COMPLIANT", "NON_COMPLIANT", "PENDING_HUMAN_INTERVENTION"] },
+          "execution_trace": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "node_name": { "type": "string" },
+                "thought_process": { "type": "string" },
+                "tool_invoked": { "type": "string", "nullable": true },
+                "observation": { "type": "string", "nullable": true }
+              }
+            }
+          },
+          "humanized_summary": { "type": "string" }
+        }
+      }
+    }
+  }
+}
